@@ -1,0 +1,47 @@
+/* Full-viewport overlay mask to hide the rest of the application completely */
+.loader-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--navy); /* Uses your master deep navy color token */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* Forces loader to sit above particles and headers */
+}
+
+/* Minimalist Logo Font Settings */
+.logo-wrapper {
+  font-family: var(--code-font);
+  font-size: 54px;
+  font-weight: bold;
+  color: var(--white);
+  position: relative;
+  /* Applies a continuous breathing pulse effect */
+  animation: logoPulse 1.8s infinite ease-in-out;
+}
+
+.logo-letter {
+  letter-spacing: -1px;
+}
+
+.logo-dot {
+  color: var(--green); /* Highlights the dot in neon green */
+}
+
+/* Premium Keyframe Animation Logic: Pulse Glow Effects */
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.4;
+    filter: drop-shadow(0 0 0px rgba(100, 255, 218, 0));
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+    /* Adds a modern neon aura glow behind your signature letter */
+    filter: drop-shadow(0 0 15px rgba(100, 255, 218, 0.6));
+  }
+}

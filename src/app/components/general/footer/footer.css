@@ -1,0 +1,102 @@
+/* ─── FLOATING SOCIALS LEFT RAIL POSITIONING ─── */
+.footer-left-bar {
+  position: fixed;
+  bottom: 0;
+  left: 40px;
+  right: auto;
+  z-index: 10;
+  width: 40px;
+}
+
+.social-links-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-links-list li {
+  margin-bottom: 20px;
+}
+
+.social-links-list a {
+  color: var(--light-slate);
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.social-links-list a:hover {
+  color: var(--green);
+  transform: translateY(-3px); /* Elegant upward slide animation on link hover */
+}
+
+/* The vertical anchor line connector */
+.social-links-list::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 90px;
+  background-color: var(--light-slate);
+  margin-top: 10px;
+}
+
+
+/* ─── FLOATING EMAIL RIGHT RAIL POSITIONING ─── */
+.footer-right-bar {
+  position: fixed;
+  bottom: 0;
+  left: auto;
+  right: 40px;
+  z-index: 10;
+  width: 40px;
+}
+
+.email-link-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.email-link-wrapper a {
+  font-family: var(--code-font);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--light-slate);
+  text-decoration: none;
+  /* Crucial feature: Rotates text 90 degrees vertically to read bottom-to-top */
+  writing-mode: vertical-rl;
+  transition: all 0.25s ease;
+  padding: 10px;
+}
+
+.email-link-wrapper a:hover {
+  color: var(--green);
+  transform: translateY(-3px);
+}
+
+/* The vertical anchor line connector for right rail */
+.email-link-wrapper::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 90px;
+  background-color: var(--light-slate);
+  margin-top: 10px;
+}
+
+
+/* ─── CENTER BOTTOM LOGS ATCH BASE CREDITS ─── */
+.footer-credits {
+  font-family: var(--code-font);
+  font-size: 12px;
+  color: var(--slate);
+  background-color: transparent;
+  margin-top: 60px;
+}
+
+.credit-text, .design-attribution {
+  letter-spacing: 0.5px;
+}

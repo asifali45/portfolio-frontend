@@ -1,1 +1,127 @@
 /* You can add global styles to this file, and also import other style files */
+/* Define the professional color token palette */
+
+:root {
+  --navy: #0a192f;
+  --light-navy: #112240;
+  --lightest-navy: #303c55;
+  --slate: #8892b0;
+  --light-slate: #a8b2d1;
+  --lightest-slate: #ccd6f6;
+  --white: #e6f1ff;
+  --green: #64ffda;
+  --green-opacity: rgba(100, 255, 218, 0.07);
+
+  --main-font: 'Calibre', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, BlinkMacSystemFont, Roboto, sans-serif;
+  --code-font: 'SF Mono', 'Fira Code', 'Roboto Mono', monospace;
+}
+
+html, body {
+ background: linear-gradient(-45deg, #0a192f, #112240, #020c1b, #0d3056);
+ background-size: 400% 400%;
+  animation: nebulaMovement 15s ease infinite;
+  min-height: 100vh;
+  color: var(--slate);
+  font-family: var(--main-font);
+  margin: 0;
+}
+@keyframes nebulaMovement {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+} 
+
+/* header Styles */
+
+/* Master Navbar Container Layer */
+.main-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: rgba(10, 25, 47, 0.85); /* Smooth, semi-transparent Navy color layer */
+  backdrop-filter: blur(10px);               /* Premium glassmorphism backdrop blur */
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+}
+
+/* Internal Structural Wrapper Grid Alignment */
+.container-nav {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Branding Logo Typography Styles */
+.navbar-brand {
+  text-decoration: none;
+}
+
+.logo-text {
+  color: var(--white);
+  font-family: var(--code-font);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo-text .dot {
+  color: var(--green); /* Accent highlight color */
+}
+
+/* Horizontal List Link Menu Alignment */
+.menu-ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-ul li {
+  margin-left: 30px;
+}
+
+.menu-ul a {
+  text-decoration: none;
+  font-family: var(--code-font);
+  font-size: 15px;
+  transition: all 0.25s ease;
+}
+
+/* Custom Ordered Index Numbering Highlight Layout */
+.nav-number {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.nav-text {
+  color: var(--lightest-slate);
+}
+
+.menu-ul a:hover .nav-text {
+  color: var(--green); /* Links turn neon green on hover pointer action */
+}
+
+/* The Premium Highlight Resume Download Action Button Container */
+.resume-btn {
+  color: var(--green) !important;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px !important;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.resume-btn:hover {
+  background-color: var(--green-opacity); /* Transparent fill accent overlay glow */
+}
+
+
