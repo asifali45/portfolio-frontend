@@ -17,13 +17,16 @@
 }
 
 html, body {
- background: linear-gradient(-45deg, #0a192f, #112240, #020c1b, #0d3056);
- background-size: 400% 400%;
+  background: linear-gradient(-45deg, #0a192f, #112240, #020c1b, #0d3056);
+  background-size: 400% 400%;
+  background-attachment: fixed;
+  background-color: #0a192f; /* Fallback to prevent white flash during render/overscroll */
   animation: nebulaMovement 15s ease infinite;
   min-height: 100vh;
   color: var(--slate);
   font-family: var(--main-font);
   margin: 0;
+  scroll-behavior: smooth; /* Native smooth scroll logic */
 }
 @keyframes nebulaMovement {
   0% { background-position: 0% 50%; }

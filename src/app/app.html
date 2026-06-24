@@ -1,4 +1,4 @@
-<ngx-particles 
+<!-- <ngx-particles 
   id="tsparticles" 
   [options]="particlesService.options">
 </ngx-particles>
@@ -16,4 +16,34 @@
     <app-projects></app-projects>
     <app-contact></app-contact>
   </main>
+  <app-footer></app-footer> -->
+
+
+  <ngx-particles 
+  id="tsparticles" 
+  [options]="particlesService.options">
+</ngx-particles>
+
+@if (showLoader) {
+  <app-loader (animationCompleted)="onSplashAnimationCompleted()"></app-loader>
+}
+
+<div class="app-content" [style.visibility]="appContentVisible ? 'visible' : 'hidden'">
+  
+  <app-header></app-header>
+
+  <main>
+    <!-- Full-width hero banner -->
+    <app-banner></app-banner>
+    
+    <!-- Centered main sections container -->
+    <div style="padding: 20px; max-width: 800px; margin: 0 auto;">
+      <hr style="margin: 40px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+      <app-projects></app-projects>
+      <app-contact></app-contact>
+    </div>
+  </main>
+
   <app-footer></app-footer>
+
+</div>

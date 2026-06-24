@@ -22,19 +22,22 @@ export class App implements OnInit {
   public particlesService = inject(ParticlesService); // Expose configurations to the template/ 
   private ngParticlesService = inject(NgParticlesService); // 3. Inject the core runner service
   private ngZone = inject(NgZone);
- public isLoading = true;
+ public showLoader = true;
+ // Visual flag to handle visibility state changes safely
+  public appContentVisible = false;
   ngOnInit(): void {
     // 4. Fire up the canvas engine directly during initialization
     this.ngParticlesService.init(async (engine) => {
       await loadSlim(engine);
     });
-    // 3. Force the timer block to execute directly inside Angular's change detection ring
+  }
+    onSplashAnimationCompleted(): void {
+    this.appContentVisible = true;
+    
+    // Give the layout an extra split second to smoothly fade in, then completely remove loader component
     setTimeout(() => {
-      this.ngZone.run(() => {
-        debugger;
-        this.isLoading = false;
-        console.log('Loader successfully dismissed. Main view visible.');
-      });
-    }, 1500);
+      this.showLoader = false;
+      console.log('App initialization finalized. Main view active.');
+    }, 200);
   }
 }

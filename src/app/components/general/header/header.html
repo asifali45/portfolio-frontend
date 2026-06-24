@@ -5,21 +5,29 @@
       <span class="logo-text">A<span class="dot">.</span></span>
     </a>
 
-    <ul class="menu-ul">
+    <!-- Mobile Hamburger Trigger Button -->
+    <button class="hamburger-btn" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen" aria-label="Toggle menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Navigation links menu -->
+    <ul class="menu-ul" [class.open]="isMobileMenuOpen">
       <li>
-        <a href="#about"><span class="nav-number">01. </span> <span class="nav-text">About Me</span></a>
+        <a href="#about" (click)="closeMobileMenu()"><span class="nav-number">01. </span> <span class="nav-text">About Me</span></a>
       </li>
       <li>
-        <a href="#about"><span class="nav-number">01. </span> <span class="nav-text">Experience</span></a>
+        <a href="#experience" (click)="closeMobileMenu()"><span class="nav-number">02. </span> <span class="nav-text">Experience</span></a>
       </li>
       <li>
-        <a href="#projects"><span class="nav-number">02. </span> <span class="nav-text">Projects</span></a>
+        <a href="#projects" (click)="closeMobileMenu()"><span class="nav-number">03. </span> <span class="nav-text">Projects</span></a>
       </li>
       <li>
-        <a href="#contact"><span class="nav-number">03. </span> <span class="nav-text">Contact</span></a>
+        <a href="#contact" (click)="closeMobileMenu()"><span class="nav-number">04. </span> <span class="nav-text">Contact</span></a>
       </li>
-      <li>
-        <a href="assets/resume.pdf" target="_blank" class="resume-btn">Resume</a>
+      <li class="resume-li">
+        <a href="assets/resume.pdf" target="_blank" class="resume-btn" (click)="closeMobileMenu()">Resume</a>
       </li>
     </ul>
 

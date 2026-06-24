@@ -100,3 +100,24 @@
 .credit-text, .design-attribution {
   letter-spacing: 0.5px;
 }
+
+/* Mobile-only social horizontal bar styles */
+.mobile-socials-list {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-socials-list li {
+  margin: 0 15px;
+}
+
+.mobile-socials-list a {
+  color: var(--light-slate);
+  transition: color 0.25s ease;
+}
+
+.mobile-socials-list a:hover {
+  color: var(--green);
+}

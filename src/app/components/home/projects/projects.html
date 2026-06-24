@@ -1,34 +1,47 @@
-<div style="background-color: #f0f4f8; padding: 20px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #d0d7de;">
-  <h3 style="margin-top: 0; color: #0056b3;">Add New Project</h3>
-  <form (ngSubmit)="onAddProjectSubmit()">
-    <div style="margin-bottom: 10px;">
-      <label style="display: block; font-weight: bold;">Project Title:</label>
-      <input type="text" name="title" [(ngModel)]="newProjectData.title" style="width: 100%; padding: 6px;" required />
-    </div>
-    <div style="margin-bottom: 10px;">
-      <label style="display: block; font-weight: bold;">Description:</label>
-      <textarea name="description" [(ngModel)]="newProjectData.description" style="width: 100%; padding: 6px;"></textarea>
-    </div>
-    <div style="margin-bottom: 10px;">
-      <label style="display: block; font-weight: bold;">Technologies Used:</label>
-      <input type="text" name="techStack" [(ngModel)]="newProjectData.techStack" style="width: 100%; padding: 6px;" required />
-    </div>
-    <button type="submit" style="background-color: #28a745; color: white; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
-      Save Project
-    </button>
-  </form>
-</div>
+<section class="projects-section" id="projects">
+  <h2 class="section-title mb-4"><span class="title-number">03. </span>My Real-Time Projects</h2>
 
-<h2>My Real-Time Projects</h2>
-@for (project of myProjects; track project.id) {
-  <div style="border: 1px solid #ccc; padding: 20px; margin-bottom: 15px; border-radius: 8px; background-color: #fafafa;">
-    <h3 style="margin-top: 0; color: #0056b3;">{{ project.title }}</h3>
-    <p>{{ project.description }}</p>
-    <p><strong>Technologies:</strong> {{ project.techStack }}</p>
-    <button (click)="onDeleteClick(project.id)" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
-      Delete Project
-    </button>
+  <!-- Project Creation Form Container -->
+  <div class="project-form-container mb-5">
+    <h3 class="form-title mb-3">Add New Project</h3>
+    <form (ngSubmit)="onAddProjectSubmit()" class="project-form">
+      <div class="form-group mb-3">
+        <label class="form-label">Project Title</label>
+        <input type="text" name="title" [(ngModel)]="newProjectData.title" class="form-control" placeholder="e.g. Portfolio Site" required />
+      </div>
+      <div class="form-group mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" [(ngModel)]="newProjectData.description" class="form-control" rows="3" placeholder="Describe the scope and challenges..."></textarea>
+      </div>
+      <div class="form-group mb-4">
+        <label class="form-label">Technologies Used</label>
+        <input type="text" name="techStack" [(ngModel)]="newProjectData.techStack" class="form-control" placeholder="e.g. Angular, .NET Core, MySQL" required />
+      </div>
+      <button type="submit" class="submit-btn btn">
+        Save Project
+      </button>
+    </form>
   </div>
-} @empty {
-  <p>Loading records from MySQL database...</p>
-}
+
+  <!-- Real-Time Project Cards Grid -->
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    @for (project of myProjects; track project.id) {
+      <div class="col">
+        <div class="project-card">
+          <h3 class="card-title">{{ project.title }}</h3>
+          <p class="card-desc">{{ project.description }}</p>
+          <p class="card-tech"><strong>Technologies:</strong> {{ project.techStack }}</p>
+          <div class="card-actions">
+            <button (click)="onDeleteClick(project.id)" class="delete-btn btn">
+              Delete Project
+            </button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col-12">
+        <p class="loading-records">Loading records from MySQL database...</p>
+      </div>
+    }
+  </div>
+</section>

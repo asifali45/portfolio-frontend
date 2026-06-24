@@ -1,5 +1,39 @@
-<div class="loader-backdrop">
-  <div class="logo-wrapper">
-    <span class="logo-letter">A</span><span class="logo-dot">.</span>
+<div class="loader-backdrop" [class.hidden]="isHidden">
+  <div class="loader-container">
+    <!-- Cyber Tech Corners -->
+    <div class="tech-corner top-left"></div>
+    <div class="tech-corner top-right"></div>
+    <div class="tech-corner bottom-left"></div>
+    <div class="tech-corner bottom-right"></div>
+
+    <div class="logo-wrapper">
+      <!-- Outer Orbit Ring -->
+      <svg class="loader-ring" viewBox="0 0 140 140">
+        <circle class="ring-bg" cx="70" cy="70" r="60" />
+        <circle class="ring-active" cx="70" cy="70" r="60" />
+      </svg>
+
+      <!-- Inner Hexagon -->
+      <svg class="loader-hex" viewBox="0 0 100 100">
+        <path class="hex-glow" d="M 50,8 L 86.4,29 L 86.4,71 L 50,92 L 13.6,71 L 13.6,29 Z" pathLength="100" />
+        <path class="hex-draw" d="M 50,8 L 86.4,29 L 86.4,71 L 50,92 L 13.6,71 L 13.6,29 Z" pathLength="100" />
+      </svg>
+
+      <!-- Logo Characters -->
+      <div class="logo-text">
+        <span class="logo-letter">A</span><span class="logo-dot">.</span>
+      </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-wrapper">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill"></div>
+      </div>
+      <div class="progress-status">
+        <span class="status-text">Initializing Portfolio</span>
+        <span class="status-dots">...</span>
+      </div>
+    </div>
   </div>
 </div>
