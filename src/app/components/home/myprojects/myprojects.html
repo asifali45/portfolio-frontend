@@ -1,0 +1,57 @@
+<section class="section myprojects" id="myprojects" tabindex="0">
+  <div class="container">
+    <div class="section-box">
+
+      <!-- Section Title Area -->
+      <div class="myprojects-title">
+        <h3 class="section-title">
+          <span class="title-number">03.</span> Projects
+        </h3>
+      </div>
+
+      <div class="stack-container">
+        @for (project of projects; track project.title; let i = $index) {
+          <div class="project-card" [style.--card-index]="i">
+            <div class="card-content">
+              
+              <div class="project-info">
+                <h2>{{ project.title }}</h2>
+                <p>{{ project.description }}</p>
+                
+                <div class="tech-badges">
+                  @for (tech of project.technologies; track tech) {
+                    <span class="tech-badge">{{ tech }}</span>
+                  }
+                </div>
+              </div>
+              
+              <div class="project-image-wrapper">
+                <div class="image-slider" #gallery (scroll)="onScroll(gallery, project)">
+                  @for (img of project.images; track img) {
+                    <div class="slide-item">
+                      <img [src]="img" [alt]="project.title" class="project-image">
+                    </div>
+                  }
+                </div>
+                
+                @if (project.images.length > 1) {
+                  <div class="thumbnail-bar">
+                    @for (img of project.images; track img; let imgIdx = $index) {
+                      <button 
+                        [class.active]="(project.activeImgIndex || 0) === imgIdx"
+                        (click)="scrollToImage(gallery, imgIdx, project)"
+                        (mouseenter)="scrollToImage(gallery, imgIdx, project)">
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>

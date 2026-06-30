@@ -1,0 +1,55 @@
+<section class="section about" id="about" tabindex="0">
+    <div class="container">
+        @if (aboutData) {
+        <div class="section-box">
+
+            <!-- Section Title Area -->
+            <div class="about-title">
+                <h3 class="section-title">
+                    <span class="title-number">{{ aboutData.titleNumber }}</span> {{ aboutData.title }}
+                </h3>
+            </div>
+
+            <div class="row">
+                <!-- Left Side: Custom Dynamic Professional Paragraph Blocks -->
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                    <div class="about-description text-slate">
+                        @for (paragraph of aboutData.paragraphs; track paragraph) {
+                            <p [innerHTML]="paragraph"></p>
+                        }
+                        
+                        <!-- Grid Displayed Core Technology Stack -->
+                        <ul class="skills-list">
+                            @for (skill of aboutData.skills; track skill) {
+                                <li class="skill-element"><span class="underline strong-colour">{{ skill }}</span></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Side: Profile Image Frame Card Container Area -->
+                <div class="col-12 col-md-6 mt-4 mt-md-0 text-center">
+                    <div class="about-img-container">
+                        <img (click)="onImageClick()" class="rounded about-image clickable" width="100%"
+                            [src]="aboutData.image" alt="Profile Avatar Photo Layout"
+                            title="Click to view full image">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        }
+    </div>
+
+    <!-- Micro-Interactivity Layer: Image Popup Overlay Frame -->
+    @if (isImageModalOpen && aboutData) {
+    <div class="image-modal-overlay" (click)="onModalBackdropClick($event)">
+        <div class="image-modal-container">
+            <button class="modal-close-btn" (click)="closeImageModal()" aria-label="Close modal">
+                <span>&times;</span>
+            </button>
+            <img class="modal-image" [src]="aboutData.image" alt="Profile Expanded Layout View">
+        </div>
+    </div>
+    }
+</section>

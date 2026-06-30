@@ -1,0 +1,224 @@
+.achievements {
+  padding: 60px 0;
+}
+
+.achievements .title-number {
+  color: var(--green);
+  font-family: var(--code-font);
+  font-size: 22px;
+}
+
+.achievements .section-title {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin: 10px 0 40px;
+  width: 100%;
+  font-size: clamp(26px, 5vw, 32px);
+  white-space: nowrap;
+  color: var(--lightest-slate);
+  font-weight: 600;
+}
+
+.achievements .section-title::after {
+  content: "";
+  display: block;
+  position: relative;
+  top: -5px;
+  width: 300px;
+  height: 1px;
+  margin-left: 20px;
+  background-color: var(--lightest-navy);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.achievement-card {
+  background-color: var(--light-navy);
+  border: 1px solid var(--lightest-navy);
+  border-radius: 6px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+  transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--green);
+  box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.cert-icon {
+  color: var(--green);
+}
+
+.cert-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.link-icon a {
+  color: var(--light-slate);
+  transition: color 0.25s ease;
+}
+
+.link-icon a:hover {
+  color: var(--green);
+}
+
+.link-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.achievement-title {
+  color: var(--white);
+  font-size: 19px;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.achievement-card:hover .achievement-title {
+  color: var(--green);
+}
+
+.issuer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--code-font);
+  font-size: 13px;
+  color: var(--light-slate);
+  margin-bottom: 15px;
+}
+
+.bullet {
+  color: var(--green);
+}
+
+.achievement-desc {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Header Actions Alignment */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.view-cert-btn {
+  background: transparent;
+  border: none;
+  color: var(--light-slate);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.view-cert-btn:hover {
+  color: var(--green);
+  transform: translateY(-2px);
+}
+
+.view-cert-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ─── MODAL PHOTO VIEW OVERLAY ─── */
+.image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 25, 47, 0.95);
+    /* Deep transparent navy backdrop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.image-modal-container {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-image {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--green);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: -50px;
+    right: -10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--green);
+    font-size: 24px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.modal-close-btn:hover {
+    background: var(--green-opacity);
+    transform: scale(1.1);
+    color: var(--white);
+    border-color: var(--white);
+}
+
+@media (max-width: 768px) {
+  .achievements .section-title::after {
+    display: none;
+  }
+  .achievement-card {
+    padding: 20px; /* Tighter padding for mobile views */
+  }
+  .cert-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+  .card-header {
+    margin-bottom: 15px;
+  }
+}

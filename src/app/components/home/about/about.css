@@ -1,0 +1,208 @@
+.about {
+  padding: 60px 0;
+}
+
+.about .section-title {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin: 10px 0 40px;
+  width: 100%;
+  font-size: clamp(26px, 5vw, 32px);
+  white-space: nowrap;
+  color: var(--lightest-slate);
+  font-weight: 600;
+}
+
+.about .section-title::after {
+  content: "";
+  display: block;
+  position: relative;
+  top: -5px;
+  width: 300px;
+  height: 1px;
+  margin-left: 20px;
+  background-color: var(--lightest-navy);
+}
+
+.about .title-number {
+  color: var(--green);
+  font-family: var(--code-font);
+  font-size: 22px;
+}
+
+.about .strong-colour {
+  color: var(--green);
+  /* font-family: var(--code-font); */
+}
+
+.about .about-description {
+    margin-top: 30px;
+    max-width: 480px;
+}
+
+.about .about-description p {
+    line-height: 1.6;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* Core grid setup for your technology skill list array */
+.about .skills-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 220px));
+    overflow: hidden;
+    padding: 0;
+    margin: 20px 0 0 0;
+    list-style: none;
+}
+
+.about .skill-element {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    font-size: 13px;
+    font-family: var(--code-font);
+    color: var(--slate);
+}
+
+.about .skill-element span {
+    padding-bottom: 5px;
+}
+
+/* Distinct custom neon green chevron bullet markers */
+.about .skill-element::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-size: 14px;
+    line-height: 12px;
+}
+
+/* ─── IMAGE FRAME CARD GRAPHIC COMPONENT ─── */
+.about .about-img-container {
+    margin: auto;
+    position: relative;
+    max-width: 320px;
+    /* Limits size to prevent stretched, fuzzy profile renderings */
+}
+
+/* The iconic overlapping offset color border layout shadow box */
+.about .about-img-container::after {
+    content: "";
+    border: 2px solid var(--green);
+    z-index: 1;
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    top: 15px;
+    left: 15px;
+    transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.about .about-img-container:hover::after {
+    top: 10px;
+    left: 10px;
+    /* Interactive dynamic color framework snap on wrapper hover */
+}
+
+.about .about-img-container img {
+    z-index: 2;
+    position: relative;
+    display: block;
+    border-radius: 3px;
+}
+
+.about .about-img-container img.clickable {
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.about .about-img-container img.clickable:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+}
+
+/* ─── MODAL PHOTO VIEW OVERLAY ─── */
+.image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 25, 47, 0.95);
+    /* Deep transparent navy backdrop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+.image-modal-container {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-image {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--green);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: -50px;
+    right: -10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--green);
+    font-size: 24px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.modal-close-btn:hover {
+    background: var(--green-opacity);
+    transform: scale(1.1);
+    color: var(--white);
+    border-color: var(--white);
+}
+
+/* Responsive screen layout profile transformations */
+@media (max-width: 768px) {
+    .about .section-title::after {
+        display: none;
+    }
+
+    .about .skills-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about .about-img-container {
+        max-width: 220px;
+        margin: 30px auto 0 auto;
+    }
+
+    .about .about-img-container::after {
+        display: none;
+        /* Hide the offset lines on smaller screens to prevent overflow overlap bugs */
+    }
+}
