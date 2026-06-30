@@ -11,8 +11,8 @@
   --light-slate: #a8b2d1;     /* Original body text */
   --lightest-slate: #ccd6f6;  /* Original headings */
   --white: #e6f1ff;           /* Original main text */
-  --green: #03fbb9;           /* Keep Gilded Amber (yellow shade) for highlights */
-  --green-opacity: rgba(229, 184, 105, 0.07);
+  --green: #03fbb9;           /* Clean neon teal-green highlights */
+  --green-opacity: rgba(3, 251, 185, 0.07);
 
   --main-font: 'Outfit', 'Calibre', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, BlinkMacSystemFont, Roboto, sans-serif;
   --code-font: 'Fira Code', 'SF Mono', 'Roboto Mono', monospace;
@@ -142,4 +142,14 @@ body {
 .resume-btn:hover {
   background-color: var(--green-opacity);
   /* Transparent fill accent overlay glow */
+}
+
+/* iOS Safari styling resets for auto-detected link/data markers */
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
 }

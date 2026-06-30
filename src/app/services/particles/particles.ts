@@ -29,7 +29,7 @@ export class ParticlesService {
       modes: {
         grab: {
           distance: 180,
-          links: { opacity: 0.7, color: "#e5b869" }
+          links: { opacity: 0.7, color: "#03fbb9" }
         },
         bubble: {
           distance: 200,
@@ -43,9 +43,9 @@ export class ParticlesService {
       }
     },
     particles: {
-      color: { value: "#e5b869" }, // Your custom accent green color hex token
+      color: { value: "#03fbb9" }, // Your custom accent green color hex token
       links: {
-        color: "#e5b869",
+        color: "#03fbb9",
         distance: 150,
         enable: true,
         opacity: 0.4,
