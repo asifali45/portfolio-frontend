@@ -2,23 +2,30 @@
 .banner-section {
   position: relative;
   width: 100%;
-  min-height: 80vh; 
+  min-height: 100vh;
+  min-height: 100dvh; /* Fix for mobile browser chrome height overflow (e.g. Safari on iOS) */
   display: flex;
   align-items: center;
   overflow: hidden;
-  border-radius: 12px; /* Gives the video block smooth edges over your particles */
-  margin-top: 90px;    /* Offsets navigation bar ceiling path */
+  border-radius: 0 0 12px 12px; /* Seamless at the top, rounded at the bottom */
+  margin-top: 0;    /* Extends all the way to the top */
+  padding-top: 100px; /* Pushes content down so it clears the transparent header */
   box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.5);
 }
 
 /* Background Layer Video Asset Sizing Mechanics */
 .banner-video {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
   width: 100%;
   height: 100%;
+  min-width: 100%;
+  min-height: 100%;
   object-fit: cover; /* Forces video to scale without distortion */
+  object-position: center;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
   z-index: 1;
 }
 
@@ -28,7 +35,10 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.85) 60%, rgba(10, 25, 47, 0.65) 100%);
+  background: 
+    radial-gradient(circle, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.85) 60%, rgba(10, 25, 47, 0.65) 100%);
+  background-size: 3px 3px, 100% 100%; /* Subtle micro-dot pattern and gradient overlay */
   z-index: 2;
 }
 
@@ -84,9 +94,10 @@
 /* ─── RESPONSIVE BANNER MEDIA QUERIES ─── */
 @media (max-width: 768px) {
   .banner-section {
-    min-height: calc(100vh - 70px);
-    margin-top: 70px;
-    padding: 40px 10px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-top: 0;
+    padding: 100px 10px 40px 10px;
   }
 
   .main-name {

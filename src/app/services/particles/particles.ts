@@ -6,7 +6,7 @@ import { Engine } from "@tsparticles/engine";
   providedIn: 'root'
 })
 export class ParticlesService {
-  
+
   // The official design parameters configuration blueprint
   public readonly options = {
     background: {
@@ -15,7 +15,7 @@ export class ParticlesService {
       }
     },
     fpsLimit: 120,
-   interactivity: {
+    interactivity: {
       events: {
         onHover: {
           enable: true,
@@ -29,7 +29,7 @@ export class ParticlesService {
       modes: {
         grab: {
           distance: 180,
-          links: { opacity: 0.7, color: "#64ffda" }
+          links: { opacity: 0.7, color: "#e5b869" }
         },
         bubble: {
           distance: 200,
@@ -43,9 +43,9 @@ export class ParticlesService {
       }
     },
     particles: {
-      color: { value: "#64ffda" }, // Your custom accent green color hex token
+      color: { value: "#e5b869" }, // Your custom accent green color hex token
       links: {
-        color: "#64ffda",
+        color: "#e5b869",
         distance: 150,
         enable: true,
         opacity: 0.4,
@@ -56,12 +56,12 @@ export class ParticlesService {
         enable: true,
         outModes: { default: "bounce" as const },
         random: false,
-        speed: 1, // Keeps nodes moving gently across the page canvas
+        speed: 0.5, // Keeps nodes moving gently across the page canvas
         straight: false
       },
       number: {
-        density: { enable: true, area: 800 },
-        value: 80 // Total count of floaters across the viewport layout
+        density: { enable: true, area: 500 },
+        value: 50 // Total count of floaters across the viewport layout
       },
       opacity: { value: 0.6 },
       shape: { type: "circle" },

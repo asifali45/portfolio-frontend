@@ -1,0 +1,164 @@
+{
+  "Banner": {
+    "pretitle": "Hi, my name is",
+    "name": "Asif Ali",
+    "headline": "I build robust web systems.",
+    "description": "I am a <span class='strong-colour'>Software Developer</span> specializing in building data-driven backend ecosystems using <span class='strong-colour'>.NET Core MVC</span>, custom <span class='strong-colour'>Web APIs</span>, and structured <span class='strong-colour'>SQL</span> databases, paired with clean modular user interfaces engineered in modern <span class='strong-colour'>Angular</span> standalone components.",
+    "buttonText": "Get In Touch",
+    "email": "mailto:your.email@gmail.com"
+  },
+  "AboutMe": {
+    "title": "About Me",
+    "titleNumber": "01.",
+    "paragraphs": [
+      "With <span class=\"strong-colour\">1+ years of professional software engineering experience</span>—including intensive full-stack development roles and deep technical internship preparation—I specialize in architecture designs within the <span class=\"strong-colour\">.NET domain</span>.",
+      "I spend my days developing robust database architectures, engineering high-concurrency web apps using <span class=\"strong-colour\">.NET Core, ASP.NET MVC, and RESTful Web APIs</span>, and handling relational infrastructure management inside <span class=\"strong-colour\">SQL (Oracle and MySQL)</span> environments.",
+      "I enjoy bringing immediate value to teams by optimizing site frameworks, standardizing repository patterns, and building responsive user interfaces with <span class=\"strong-colour\">HTML5, CSS3, JavaScript, and Bootstrap</span>. To bridge my backend engines with modular client-side apps, I am actively master-training in <span class=\"strong-colour\">Angular</span>."
+    ],
+    "skills": [
+      ".NET Core / Web API",
+      "ASP.NET MVC",
+      "SQL (Oracle & MySQL)",
+      "Angular (Learning)",
+      "JavaScript (ES6+)",
+      "Bootstrap / CSS3"
+    ],
+    "image": "assets/images/me2.png"
+  },
+  "Skills": [
+    {
+      "category": "Backend Development",
+      "items": [
+        {
+          "name": ".NET Core / Web API",
+          "level": 80
+        },
+        {
+          "name": "ASP.NET MVC",
+          "level": 75
+        },
+        {
+          "name": "C# OOP",
+          "level": 80
+        }
+      ]
+    },
+    {
+      "category": "Frontend Development",
+      "items": [
+        {
+          "name": "Angular (Learning)",
+          "level": 60
+        },
+        {
+          "name": "JavaScript (ES6+)",
+          "level": 75
+        },
+        {
+          "name": "HTML5 / CSS3",
+          "level": 85
+        },
+        {
+          "name": "Bootstrap 5",
+          "level": 75
+        }
+      ]
+    },
+    {
+      "category": "Databases & ORMs",
+      "items": [
+        {
+          "name": "MySQL",
+          "level": 75
+        },
+        {
+          "name": "Oracle SQL",
+          "level": 70
+        },
+        {
+          "name": "Dapper & EF Core",
+          "level": 75
+        }
+      ]
+    }
+  ],
+  "Education": [
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "Mohandas College of Engineering and Technology, Trivandrum",
+      "duration": "2023-2025",
+      "details": "Graduate student under APJ Abdul Kalam Technological University (APJAKTU). Focused on advanced software engineering, enterprise application development, secure database systems, and object-oriented systems."
+    },
+    {
+      "degree": "Bachelor of Science in Mathematics (B.Sc. Mathematics)",
+      "institution": "St. Xavier's College, Thumba, Trivandrum",
+      "duration": "2020 - 2023",
+      "details": "Undergraduate student under Kerala University. Cultivated mathematical logic, statistics, analytical reasoning, and foundational computer science principles."
+    }
+  ],
+  "Achievements": [
+    {
+      "title": "NPTEL Cloud Computing Certification",
+      "issuer": "IIT Kharagpur / NPTEL",
+      "date": "2024",
+      "credentialUrl": "https://nptel.ac.in",
+      "image": "assets/images/nptel-cert.png",
+      "description": "Successfully completed Cloud Computing certification program covering virtualization, virtualization architectures, cloud infrastructure scaling, and distributed computing models."
+    },
+    {
+      "title": "National Cadet Corps (NCC) - Certificates A, B & C",
+      "issuer": "Ministry of Defence, Government of India",
+      "date": "2022",
+      "credentialUrl": "",
+      "image": "assets/images/ncc-cert.png",
+      "description": "Earned NCC Certificate A, B, and C during training. Developed team dynamics, leadership qualities, civic discipline, and physical fitness in an organized youth cadet corps."
+    },
+    {
+      "title": "Represented APJAKTU University Team",
+      "issuer": "APJ Abdul Kalam Technological University (APJAKTU)",
+      "date": "2024 & 2025",
+      "credentialUrl": "",
+      "image": "assets/images/university-team.png",
+      "description": "Selected two times to represent the APJAKTU University Team in South Zone Inter-University Tournaments held in Chennai, demonstrating high athletic prowess and sportsmanship."
+    }
+  ],
+  "Projects": [
+    {
+      "title": "Employee Portal System",
+      "description": "A high-performance corporate intranet portal featuring tailored Admin/Employee dashboards, IT service desk workflows, and real-time community engagement modules. Optimized with Dapper Micro-ORM for raw SQL speed, executing advanced relational queries that minimize database overhead.",
+      "technologies": [
+        "ASP.NET Core 8.0 MVC",
+        "C#",
+        "Dapper",
+        "MySQL",
+        "Bootstrap 5",
+        "jQuery"
+      ],
+      "images": [
+        "assets/images/employee-dashboard.png",
+        "assets/images/employee-modules.png",
+        "assets/images/employee-module2.png"
+      ],
+      "activeImgIndex": 0
+    },
+    {
+      "title": "FormEase (Form Digitizer Application)",
+      "description": "An AI-powered document processor that digitizes handwritten and printed forms into structured JSON data. Implements Google Gemini API multimodal OCR models combined with custom regex-guided sanitization scripts to catch extraction errors and prevent data entry leakage.",
+      "technologies": [
+        "Python",
+        "Flask",
+        "Google Gemini API",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Pandas"
+      ],
+      "images": [
+        "assets/images/formease-main.png",
+        "assets/images/formease-page1.png",
+        "assets/images/formease-page2.png",
+        "assets/images/formease-page3.png"
+      ],
+      "activeImgIndex": 0
+    }
+  ]
+}

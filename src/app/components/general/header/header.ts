@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,6 +9,13 @@ import { CommonModule } from '@angular/common';
 })
 export class HeaderComponent {
   public isMobileMenuOpen = false;
+  public isScrolled = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    const scrollOffset = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    this.isScrolled = scrollOffset > 50;
+  }
 
   toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
@@ -24,3 +31,4 @@ export class HeaderComponent {
     document.body.style.overflow = '';
   }
 }
+

@@ -1,38 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Outfit:wght@100..900&display=swap');
+
 /* You can add global styles to this file, and also import other style files */
 /* Define the professional color token palette */
 
 :root {
-  --navy: #0a192f;
-  --light-navy: #112240;
-  --lightest-navy: #303c55;
-  --slate: #8892b0;
-  --light-slate: #a8b2d1;
-  --lightest-slate: #ccd6f6;
-  --white: #e6f1ff;
-  --green: #64ffda;
-  --green-opacity: rgba(100, 255, 218, 0.07);
+  --navy: #0a192f;            /* Original Navy background */
+  --light-navy: #112240;      /* Original card background */
+  --lightest-navy: #303c55;   /* Original card borders */
+  --slate: #8892b0;           /* Original secondary text */
+  --light-slate: #a8b2d1;     /* Original body text */
+  --lightest-slate: #ccd6f6;  /* Original headings */
+  --white: #e6f1ff;           /* Original main text */
+  --green: #03fbb9;           /* Keep Gilded Amber (yellow shade) for highlights */
+  --green-opacity: rgba(229, 184, 105, 0.07);
 
-  --main-font: 'Calibre', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, BlinkMacSystemFont, Roboto, sans-serif;
-  --code-font: 'SF Mono', 'Fira Code', 'Roboto Mono', monospace;
+  --main-font: 'Outfit', 'Calibre', 'San Francisco', 'SF Pro Text', -apple-system, system-ui, BlinkMacSystemFont, Roboto, sans-serif;
+  --code-font: 'Fira Code', 'SF Mono', 'Roboto Mono', monospace;
 }
 
-html, body {
+html,
+body {
   background: linear-gradient(-45deg, #0a192f, #112240, #020c1b, #0d3056);
   background-size: 400% 400%;
   background-attachment: fixed;
-  background-color: #0a192f; /* Fallback to prevent white flash during render/overscroll */
+  background-color: #0a192f;
+  /* Fallback to prevent white flash during render/overscroll */
   animation: nebulaMovement 15s ease infinite;
   min-height: 100vh;
   color: var(--slate);
   font-family: var(--main-font);
   margin: 0;
-  scroll-behavior: smooth; /* Native smooth scroll logic */
+  scroll-behavior: smooth;
+  /* Native smooth scroll logic */
 }
+
 @keyframes nebulaMovement {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-} 
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
 
 /* header Styles */
 
@@ -75,7 +89,8 @@ html, body {
 }
 
 .logo-text .dot {
-  color: var(--green); /* Accent highlight color */
+  color: var(--green);
+  /* Accent highlight color */
 }
 
 /* Horizontal List Link Menu Alignment */
@@ -109,7 +124,8 @@ html, body {
 }
 
 .menu-ul a:hover .nav-text {
-  color: var(--green); /* Links turn neon green on hover pointer action */
+  color: var(--green);
+  /* Links turn neon green on hover pointer action */
 }
 
 /* The Premium Highlight Resume Download Action Button Container */
@@ -124,7 +140,6 @@ html, body {
 }
 
 .resume-btn:hover {
-  background-color: var(--green-opacity); /* Transparent fill accent overlay glow */
+  background-color: var(--green-opacity);
+  /* Transparent fill accent overlay glow */
 }
-
-

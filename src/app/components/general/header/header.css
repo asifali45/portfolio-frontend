@@ -7,11 +7,20 @@
   left: 0;
   width: 100%;
   height: 70px;
-  background-color: rgba(10, 25, 47, 0.85); /* Smooth, semi-transparent Navy color layer */
-  backdrop-filter: blur(10px);               /* Premium glassmorphism backdrop blur */
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   display: flex;
   align-items: center;
   z-index: 1000;
+  box-shadow: none;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main-navbar.scrolled {
+  background-color: rgba(10, 25, 47, 0.85); /* Smooth, semi-transparent Navy color layer */
+  backdrop-filter: blur(10px);               /* Premium glassmorphism backdrop blur */
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
 }
 
