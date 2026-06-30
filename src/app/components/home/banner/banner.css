@@ -11,6 +11,12 @@
   margin-top: 0;    /* Extends all the way to the top */
   padding-top: 100px; /* Pushes content down so it clears the transparent header */
   box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.5);
+  
+  /* Safari/WebKit video border-radius clipping & box-shadow bleed fix */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  background-clip: padding-box;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 /* Background Layer Video Asset Sizing Mechanics */
@@ -98,6 +104,12 @@
     min-height: 100dvh;
     margin-top: 0;
     padding: 100px 10px 40px 10px;
+  }
+
+  .banner-overlay {
+    background: 
+      radial-gradient(circle, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.85) 60%, rgba(10, 25, 47, 0.75) 100%);
   }
 
   .main-name {
