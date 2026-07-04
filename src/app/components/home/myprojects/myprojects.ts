@@ -7,7 +7,8 @@ interface Project {
   description: string;
   technologies: string[];
   images: string[];
-  activeImgIndex: number; 
+  activeImgIndex: number;
+  gitUrl?: string;
 }
 
 @Component({

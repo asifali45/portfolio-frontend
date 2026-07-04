@@ -197,12 +197,18 @@
     }
 
     .about .about-img-container {
-        max-width: 220px;
-        margin: 30px auto 0 auto;
+        max-width: 200px;
+        margin: 40px auto 20px auto;
     }
 
     .about .about-img-container::after {
-        display: none;
-        /* Hide the offset lines on smaller screens to prevent overflow overlap bugs */
+        display: block;
+        top: 12px;
+        left: 12px;
+    }
+
+    .about .about-img-container:hover::after {
+        top: 8px;
+        left: 8px;
     }
 }
