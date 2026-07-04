@@ -64,7 +64,30 @@
           <button class="modal-close-btn" (click)="closeImageModal()" aria-label="Close modal">
               <span>&times;</span>
           </button>
+          
+          @if (activeImages.length > 1) {
+            <button class="modal-nav-btn prev" (click)="prevImage($event)" aria-label="Previous Certificate">
+              &#10094;
+            </button>
+          }
+          
           <img class="modal-image" [src]="modalImage" alt="Certificate Image View">
+          
+          @if (activeImages.length > 1) {
+            <button class="modal-nav-btn next" (click)="nextImage($event)" aria-label="Next Certificate">
+              &#10095;
+            </button>
+            
+            <div class="modal-dots">
+              @for (img of activeImages; track img; let idx = $index) {
+                <span class="modal-dot" [class.active]="idx === currentImageIndex" (click)="setImageIndex(idx, $event)"></span>
+              }
+            </div>
+            
+            <div class="modal-counter">
+              Certificate {{ currentImageIndex + 1 }} of {{ activeImages.length }}
+            </div>
+          }
       </div>
   </div>
   }

@@ -7,7 +7,7 @@ interface AchievementItem {
   issuer: string;
   date: string;
   credentialUrl?: string;
-  image?: string;
+  image?: string | string[];
   description: string;
 }
 
@@ -25,6 +25,8 @@ export class AchievementsComponent implements OnInit, OnDestroy {
 
   public isImageModalOpen = false;
   public modalImage = '';
+  public activeImages: string[] = [];
+  public currentImageIndex = 0;
 
   ngOnInit(): void {
     this.dataSubscription = this.contentService.isDataReady$.subscribe((isReady) => {
@@ -34,16 +36,44 @@ export class AchievementsComponent implements OnInit, OnDestroy {
     });
   }
 
-  public onImageClick(imagePath: string): void {
-    if (imagePath) {
-      this.modalImage = imagePath;
+  public onImageClick(image: string | string[]): void {
+    if (image) {
+      this.activeImages = Array.isArray(image) ? image : [image];
+      this.currentImageIndex = 0;
+      this.modalImage = this.activeImages[this.currentImageIndex];
       this.isImageModalOpen = true;
+    }
+  }
+
+  public nextImage(event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.activeImages.length > 1) {
+      this.currentImageIndex = (this.currentImageIndex + 1) % this.activeImages.length;
+      this.modalImage = this.activeImages[this.currentImageIndex];
+    }
+  }
+
+  public prevImage(event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.activeImages.length > 1) {
+      this.currentImageIndex = (this.currentImageIndex - 1 + this.activeImages.length) % this.activeImages.length;
+      this.modalImage = this.activeImages[this.currentImageIndex];
+    }
+  }
+
+  public setImageIndex(index: number, event: MouseEvent): void {
+    event.stopPropagation();
+    if (index >= 0 && index < this.activeImages.length) {
+      this.currentImageIndex = index;
+      this.modalImage = this.activeImages[this.currentImageIndex];
     }
   }
 
   public closeImageModal(): void {
     this.isImageModalOpen = false;
     this.modalImage = '';
+    this.activeImages = [];
+    this.currentImageIndex = 0;
   }
 
   public onModalBackdropClick(event: MouseEvent): void {

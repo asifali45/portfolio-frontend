@@ -83,11 +83,35 @@
   flex-direction: column;
   justify-content: center;
   
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+
   h2 {
     font-size: 2rem;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin: 0;
     color: var(--white); /* High contrast header matching your global token */
+  }
+
+  .project-link {
+    color: var(--light-slate);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
   }
   
   p {
