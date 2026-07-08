@@ -5,7 +5,7 @@
     "headline": "I build robust web systems.",
     "description": "I am a <span class='strong-colour'>Software Developer</span> specializing in building data-driven backend ecosystems using <span class='strong-colour'>.NET Core MVC</span>, custom <span class='strong-colour'>Web APIs</span>, and structured <span class='strong-colour'>SQL</span> databases, paired with clean modular user interfaces engineered in modern <span class='strong-colour'>Angular</span> standalone components.",
     "buttonText": "Get In Touch",
-    "email": "mailto:your.email@gmail.com"
+    "email": "abs48aasi@gmail.com"
   },
   "AboutMe": {
     "title": "About Me",
@@ -31,7 +31,7 @@
       "items": [
         {
           "name": ".NET Core / Web API",
-          "level": 80
+          "level": 70
         },
         {
           "name": "ASP.NET MVC",
@@ -101,7 +101,6 @@
       "title": "NPTEL Cloud Computing Certification",
       "issuer": "IIT Kharagpur / NPTEL",
       "date": "2024",
-      "credentialUrl": "https://nptel.ac.in",
       "image": "assets/images/nptel-cert.jpg",
       "description": "Successfully completed Cloud Computing certification program covering virtualization, virtualization architectures, cloud infrastructure scaling, and distributed computing models."
     },

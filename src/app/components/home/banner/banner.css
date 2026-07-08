@@ -3,15 +3,19 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  min-height: 100dvh; /* Fix for mobile browser chrome height overflow (e.g. Safari on iOS) */
+  min-height: 100dvh;
+  /* Fix for mobile browser chrome height overflow (e.g. Safari on iOS) */
   display: flex;
   align-items: center;
   overflow: hidden;
-  border-radius: 0 0 12px 12px; /* Seamless at the top, rounded at the bottom */
-  margin-top: 0;    /* Extends all the way to the top */
-  padding-top: 100px; /* Pushes content down so it clears the transparent header */
+  border-radius: 0 0 12px 12px;
+  /* Seamless at the top, rounded at the bottom */
+  margin-top: 0;
+  /* Extends all the way to the top */
+  padding-top: 100px;
+  /* Pushes content down so it clears the transparent header */
   box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.5);
-  
+
   /* Safari/WebKit video border-radius clipping & box-shadow bleed fix */
   -webkit-mask-image: -webkit-radial-gradient(white, black);
   background-clip: padding-box;
@@ -28,7 +32,8 @@
   height: 100%;
   min-width: 100%;
   min-height: 100%;
-  object-fit: cover; /* Forces video to scale without distortion */
+  object-fit: cover;
+  /* Forces video to scale without distortion */
   object-position: center;
   transform: translate(-50%, -50%);
   -webkit-transform: translate(-50%, -50%);
@@ -41,10 +46,11 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: 
+  background:
     radial-gradient(circle, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
     linear-gradient(90deg, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.85) 60%, rgba(10, 25, 47, 0.65) 100%);
-  background-size: 3px 3px, 100% 100%; /* Subtle micro-dot pattern and gradient overlay */
+  background-size: 3px 3px, 100% 100%;
+  /* Subtle micro-dot pattern and gradient overlay */
   z-index: 2;
 }
 
@@ -60,10 +66,18 @@
   font-family: var(--code-font);
   font-size: 16px;
   letter-spacing: 1px;
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  animation-delay: 200ms;
 }
 
 .main-name {
   color: var(--white);
+  font-size: clamp(35px, 7vw, 64px);
+  line-height: 1.1;
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  animation-delay: 400ms;
 }
 
 .main-name .dot {
@@ -72,10 +86,39 @@
 
 .sub-headline {
   color: var(--light-slate);
+  font-size: clamp(20px, 5.5vw, 50px);
+  line-height: 1.1;
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  animation-delay: 600ms;
 }
 
 .description-block p {
   color: var(--slate);
+}
+
+.description-block {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  animation-delay: 800ms;
+}
+
+.action-wrapper {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+  animation-delay: 1000ms;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Premium Get In Touch Action Button Styling Layout */
@@ -94,7 +137,8 @@
 
 .contact-button:hover {
   background-color: var(--green-opacity);
-  transform: translateY(-3px); /* Subtle float lift on hover pointer action */
+  transform: translateY(-3px);
+  /* Subtle float lift on hover pointer action */
 }
 
 /* ─── RESPONSIVE BANNER MEDIA QUERIES ─── */
@@ -107,17 +151,19 @@
   }
 
   .banner-overlay {
-    background: 
+    background:
       radial-gradient(circle, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
       linear-gradient(180deg, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.85) 60%, rgba(10, 25, 47, 0.75) 100%);
   }
 
   .main-name {
-    font-size: 38px !important;
+    font-size: 46px !important;
+    line-height: 1.15;
   }
 
   .sub-headline {
-    font-size: 28px !important;
+    font-size: 34px !important;
+    line-height: 1.15;
     margin-bottom: 20px !important;
   }
 
